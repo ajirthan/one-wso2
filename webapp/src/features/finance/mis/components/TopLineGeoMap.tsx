@@ -16,7 +16,7 @@
 
 
 import { useMemo, useState } from "react";
-import { Box, Stack, Typography, useTheme } from "@wso2/oxygen-ui";
+import { Box, Stack, Typography, useMediaQuery, useTheme } from "@wso2/oxygen-ui";
 import { resolveCountryPoint } from "./topLineCountryPoint";
 import { VIEW_HEIGHT, VIEW_WIDTH, placeBubbles, unplacedSentence } from "./topLineGeoBubbles";
 import { SALES_MODEL, formatCompactUsd, type GeoCountry, type SalesModel } from "./topLineGeoSpread";
@@ -49,6 +49,7 @@ export default function TopLineGeoMap({
   everyPeriodsCountries: readonly (readonly GeoCountry[])[];
 }) {
   const theme = useTheme();
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [hovered, setHovered] = useState<GeoCountry | null>(null);
 
   const modelColor: Record<SalesModel, string> = {
@@ -110,7 +111,7 @@ export default function TopLineGeoMap({
                 strokeWidth={1.5}
                 onMouseEnter={() => setHovered(bubble)}
                 onMouseLeave={() => setHovered(null)}
-                style={{ cursor: "pointer", transition: "fill-opacity 150ms ease" }}
+                style={{ cursor: "pointer", transition: reducedMotion ? "none" : "fill-opacity 150ms ease" }}
               >
                 <title>{`${bubble.country} · ${describe(bubble)}`}</title>
               </circle>

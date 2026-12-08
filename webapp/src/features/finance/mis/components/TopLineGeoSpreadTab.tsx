@@ -78,7 +78,7 @@ export default function TopLineGeoSpreadTab() {
 
   return (
     <Stack spacing={2}>
-      {isLoading && <LinearProgress />}
+      {isLoading && <LinearProgress aria-label="Loading figures" />}
       {failed.length > 0 && <ErrorNotice onRetry={retry}>Data unavailable for {failed.join(", ")}.</ErrorNotice>}
       {configs.isError && (
         <ErrorNotice onRetry={configs.retry}>Couldn&apos;t load the region list. {configs.errorMessage}</ErrorNotice>

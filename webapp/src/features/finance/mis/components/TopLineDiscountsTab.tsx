@@ -94,7 +94,7 @@ export default function TopLineDiscountsTab() {
 
   return (
     <Stack spacing={2}>
-      {isLoading && <LinearProgress />}
+      {isLoading && <LinearProgress aria-label="Loading figures" />}
       {isError && (
         <ErrorNotice onRetry={retry}>Couldn&apos;t load the discount summary. {errorMessage}</ErrorNotice>
       )}

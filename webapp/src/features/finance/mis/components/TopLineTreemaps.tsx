@@ -67,7 +67,7 @@ export default function TopLineTreemaps() {
 
   return (
     <Stack spacing={2}>
-      {isLoading && <LinearProgress />}
+      {isLoading && <LinearProgress aria-label="Loading figures" />}
 
       <Card sx={(theme) => ({ ...analysisSurfaceSx(theme), p: 2 })}>
         <Box

@@ -36,7 +36,7 @@ import { misFilenameWord } from "../export/misExportFilename";
 import { MIS_SCALES } from "../util/misViewVocabulary";
 import MisExportMenu from "./MisExportMenu";
 import MisSegmentedControl from "./MisSegmentedControl";
-import { analysisSurfaceSx } from "./misLookTokens";
+import { analysisSurfaceSx, totalRowSx } from "./misLookTokens";
 import TopLineTable, { stickyFirstColumnSx, tableMinWidth } from "./TopLineTable";
 import {
   industryPeriods,
@@ -110,7 +110,7 @@ export default function TopLineIndustry() {
 
   return (
     <Stack spacing={2}>
-      {isLoading && <LinearProgress />}
+      {isLoading && <LinearProgress aria-label="Loading figures" />}
       {failed.length > 0 && (
         <ErrorNotice onRetry={retry}>Data unavailable for {failed.join(", ")}.</ErrorNotice>
       )}
@@ -160,7 +160,7 @@ export default function TopLineIndustry() {
           </Stack>
 
           <Stack direction="row" spacing={1.5} sx={{ alignItems: "center", flexWrap: "wrap" }}>
-            <MisSegmentedControl label="View" value={view} options={VIEWS} onChange={setView} />
+            <MisSegmentedControl flush label="View" value={view} options={VIEWS} onChange={setView} />
             <MisExportMenu
               scale={view === "arr" ? MIS_SCALES.THOUSANDS : MIS_SCALES.UNITS}
               heading={() => industryExportHeading({ periods, view, saleType: saleTypeLabel, region })}
@@ -243,11 +243,11 @@ export default function TopLineIndustry() {
           </ListingTable.Body>
           <ListingTable.Footer>
             <ListingTable.Row>
-              <ListingTable.Cell scope="row" sx={{ ...stickyFirstColumnSx, fontWeight: 700 }}>
+              <ListingTable.Cell scope="row" sx={{ ...stickyFirstColumnSx, ...totalRowSx }}>
                 Total
               </ListingTable.Cell>
               {model.total.map((cell, index) => (
-                <ListingTable.Cell key={model.columns[index].key} align="right" sx={{ fontWeight: 700 }}>
+                <ListingTable.Cell key={model.columns[index].key} align="right" sx={totalRowSx}>
                   {cell.text}
                 </ListingTable.Cell>
               ))}
